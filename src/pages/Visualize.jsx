@@ -16,7 +16,7 @@ import {
 } from '@mui/material';
 import { ExpandLess, ExpandMore, Visibility, VisibilityOff } from '@mui/icons-material';
 import { useTheme } from '@mui/material/styles';
-import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels';
+import { Group, Panel, Separator } from 'react-resizable-panels';
 import FilterEditorWindow from '../components/FilterEditorWindow';
 import VisualizeChart from '../components/VisualizeChart';
 import { useWindowResize } from '../hooks/windowHooks';
@@ -135,7 +135,11 @@ function Visualize() {
       isFirstLayout.current = false;
       return;
     }
-    panelGroupRef.current?.setLayout(isVertical ? [100 - SHEET_DEFAULT_SIZE, SHEET_DEFAULT_SIZE] : [50, 50]);
+    panelGroupRef.current?.setLayout(
+      isVertical
+        ? { 'visualize-chart': 100 - SHEET_DEFAULT_SIZE, 'visualize-side': SHEET_DEFAULT_SIZE }
+        : { 'visualize-chart': 50, 'visualize-side': 50 }
+    );
     setSheetCollapsed(false);
   }, [isVertical]);
   const [activePoint, setActivePoint] = useState(null);
@@ -160,13 +164,13 @@ function Visualize() {
   // Bring the bottom sheet up when there is something new to look at in it
   const revealSheet = () => {
     if (isVertical && sheetRef.current?.isCollapsed()) {
-      sheetRef.current.resize(SHEET_DEFAULT_SIZE);
+      sheetRef.current.resize(`${SHEET_DEFAULT_SIZE}%`);
     }
   };
 
   const toggleSheet = () => {
     if (sheetRef.current?.isCollapsed()) {
-      sheetRef.current.resize(SHEET_DEFAULT_SIZE);
+      sheetRef.current.resize(`${SHEET_DEFAULT_SIZE}%`);
     } else {
       sheetRef.current?.collapse();
     }
@@ -387,12 +391,12 @@ function Visualize() {
           {/*  )}*/}
           <Grid size={12}>
             <Box ref={panelsWrapper} sx={{ height: panelsHeight || 'auto', overflow: 'hidden' }}>
-              <PanelGroup
-                ref={panelGroupRef}
-                direction={isVertical ? 'vertical' : 'horizontal'}
+              <Group
+                groupRef={panelGroupRef}
+                orientation={isVertical ? 'vertical' : 'horizontal'}
                 style={{ height: '100%' }}
               >
-                <Panel id="visualize-chart" order={1} minSize={isVertical ? 20 : 10}>
+                <Panel id="visualize-chart" minSize={isVertical ? '20%' : '10%'}>
                   <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
                     <Paper
                       ref={chartHeaderRef}
@@ -426,7 +430,7 @@ function Visualize() {
                 </Panel>
                 {isVertical ? (
                   // Grab bar of the bottom sheet, tall enough to drag with a finger
-                  <PanelResizeHandle
+                  <Separator
                     style={{
                       height: SHEET_HANDLE_HEIGHT,
                       background: theme.palette.background.paper,
@@ -437,9 +441,9 @@ function Visualize() {
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
                       <Box sx={{ width: 36, height: 4, borderRadius: 2, backgroundColor: 'text.disabled' }} />
                     </Box>
-                  </PanelResizeHandle>
+                  </Separator>
                 ) : (
-                  <PanelResizeHandle
+                  <Separator
                     style={{
                       width: '10px',
                       background: theme.palette.background.paperElevation2,
@@ -455,18 +459,16 @@ function Visualize() {
                     >
                       &#8942;
                     </Box>
-                  </PanelResizeHandle>
+                  </Separator>
                 )}
                 <Panel
                   id="visualize-side"
-                  order={2}
-                  ref={sheetRef}
-                  defaultSize={isVertical ? SHEET_DEFAULT_SIZE : undefined}
-                  minSize={isVertical ? SHEET_MIN_SIZE : 10}
+                  panelRef={sheetRef}
+                  defaultSize={isVertical ? `${SHEET_DEFAULT_SIZE}%` : undefined}
+                  minSize={isVertical ? `${SHEET_MIN_SIZE}%` : '10%'}
                   collapsible={isVertical}
-                  collapsedSize={isVertical ? sheetCollapsedSize : 0}
-                  onCollapse={() => setSheetCollapsed(true)}
-                  onExpand={() => setSheetCollapsed(false)}
+                  collapsedSize={isVertical ? `${sheetCollapsedSize}%` : '0%'}
+                  onResize={() => setSheetCollapsed(sheetRef.current?.isCollapsed() ?? false)}
                   // Not clipped, so the sheet toggle can reach over the grab bar
                   // (the content box clips instead). minHeight: 0 keeps the
                   // content from stretching the panel, as overflow: hidden did
@@ -602,7 +604,7 @@ function Visualize() {
                     </Box>
                   )}
                 </Panel>
-              </PanelGroup>
+              </Group>
             </Box>
           </Grid>
         </Grid>

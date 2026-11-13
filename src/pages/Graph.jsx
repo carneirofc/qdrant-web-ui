@@ -3,7 +3,7 @@ import { useLocation, useParams } from 'react-router';
 import { alpha, Paper, Box, Tooltip, Grid, IconButton, Tabs, Tab, useMediaQuery } from '@mui/material';
 import { ExpandLess, ExpandMore } from '@mui/icons-material';
 import { useTheme } from '@mui/material/styles';
-import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels';
+import { Group, Panel, Separator, useDefaultLayout } from 'react-resizable-panels';
 import GraphVisualisation from '../components/GraphVisualisation/GraphVisualisation';
 import { useWindowResize } from '../hooks/windowHooks';
 import PointPreview from '../components/Common/PointPreview';
@@ -75,6 +75,7 @@ function Graph() {
   const sheetRef = useRef(null);
   const [sheetCollapsed, setSheetCollapsed] = useState(false);
   const isFirstLayout = useRef(true);
+  const savedLayout = useDefaultLayout({ id: 'persistence', storage: localStorage });
 
   // The panel group keeps its sizes (in %) when its direction flips, so a
   // collapsed sheet would become a squeezed side panel: reset the split
@@ -83,7 +84,11 @@ function Graph() {
       isFirstLayout.current = false;
       return;
     }
-    panelGroupRef.current?.setLayout(isVertical ? [100 - SHEET_DEFAULT_SIZE, SHEET_DEFAULT_SIZE] : [50, 50]);
+    panelGroupRef.current?.setLayout(
+      isVertical
+        ? { 'graph-chart': 100 - SHEET_DEFAULT_SIZE, 'graph-side': SHEET_DEFAULT_SIZE }
+        : { 'graph-chart': 50, 'graph-side': 50 }
+    );
     setSheetCollapsed(false);
   }, [isVertical]);
   const { enqueueSnackbar } = useSnackbar();
@@ -97,13 +102,13 @@ function Graph() {
   // Bring the bottom sheet up when there is something new to look at in it
   const revealSheet = () => {
     if (isVertical && sheetRef.current?.isCollapsed()) {
-      sheetRef.current.resize(SHEET_DEFAULT_SIZE);
+      sheetRef.current.resize(`${SHEET_DEFAULT_SIZE}%`);
     }
   };
 
   const toggleSheet = () => {
     if (sheetRef.current?.isCollapsed()) {
-      sheetRef.current.resize(SHEET_DEFAULT_SIZE);
+      sheetRef.current.resize(`${SHEET_DEFAULT_SIZE}%`);
     } else {
       sheetRef.current?.collapse();
     }
@@ -245,18 +250,18 @@ function Graph() {
         <Grid container>
           <Grid size={12}>
             <Box ref={panelsWrapper} sx={{ height: panelsHeight || 'auto', overflow: 'hidden' }}>
-              <PanelGroup
-                ref={panelGroupRef}
-                direction={isVertical ? 'vertical' : 'horizontal'}
+              <Group
+                groupRef={panelGroupRef}
+                orientation={isVertical ? 'vertical' : 'horizontal'}
                 // A phone layout saved under the same key would be restored as a desktop one
-                autoSaveId={isVertical ? undefined : 'persistence'}
+                defaultLayout={isVertical ? undefined : savedLayout.defaultLayout}
+                onLayoutChanged={isVertical ? undefined : savedLayout.onLayoutChanged}
                 style={{ height: '100%' }}
               >
                 <Panel
                   id="graph-chart"
-                  order={1}
-                  defaultSize={isVertical ? 100 - SHEET_DEFAULT_SIZE : 50}
-                  minSize={isVertical ? 20 : 10}
+                  defaultSize={isVertical ? `${100 - SHEET_DEFAULT_SIZE}%` : '50%'}
+                  minSize={isVertical ? '20%' : '10%'}
                 >
                   <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
                     <Paper
@@ -285,7 +290,7 @@ function Graph() {
                 </Panel>
                 {isVertical ? (
                   // Grab bar of the bottom sheet, tall enough to drag with a finger
-                  <PanelResizeHandle
+                  <Separator
                     style={{
                       height: SHEET_HANDLE_HEIGHT,
                       background: theme.palette.background.paper,
@@ -296,9 +301,9 @@ function Graph() {
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
                       <Box sx={{ width: 36, height: 4, borderRadius: 2, backgroundColor: 'text.disabled' }} />
                     </Box>
-                  </PanelResizeHandle>
+                  </Separator>
                 ) : (
-                  <PanelResizeHandle
+                  <Separator
                     style={{
                       width: '10px',
                       background: alpha(theme.palette.primary.main, 0.05),
@@ -314,18 +319,16 @@ function Graph() {
                     >
                       &#8942;
                     </Box>
-                  </PanelResizeHandle>
+                  </Separator>
                 )}
                 <Panel
                   id="graph-side"
-                  order={2}
-                  ref={sheetRef}
-                  defaultSize={isVertical ? SHEET_DEFAULT_SIZE : 50}
-                  minSize={isVertical ? SHEET_MIN_SIZE : 10}
+                  panelRef={sheetRef}
+                  defaultSize={isVertical ? `${SHEET_DEFAULT_SIZE}%` : '50%'}
+                  minSize={isVertical ? `${SHEET_MIN_SIZE}%` : '10%'}
                   collapsible={isVertical}
-                  collapsedSize={isVertical ? sheetCollapsedSize : 0}
-                  onCollapse={() => setSheetCollapsed(true)}
-                  onExpand={() => setSheetCollapsed(false)}
+                  collapsedSize={isVertical ? `${sheetCollapsedSize}%` : '0%'}
+                  onResize={() => setSheetCollapsed(sheetRef.current?.isCollapsed() ?? false)}
                   // Not clipped, so the sheet toggle can reach over the grab bar
                   // (the content box clips instead). minHeight: 0 keeps the
                   // content from stretching the panel, as overflow: hidden did
@@ -395,7 +398,7 @@ function Graph() {
                     </Box>
                   )}
                 </Panel>
-              </PanelGroup>
+              </Group>
             </Box>
           </Grid>
         </Grid>

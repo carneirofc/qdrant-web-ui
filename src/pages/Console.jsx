@@ -3,7 +3,7 @@ import { LinearProgress, alpha, Fab, Tooltip, useMediaQuery } from '@mui/materia
 import { useTheme } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import { Grid } from '@mui/material';
-import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels';
+import { Group, Panel, Separator } from 'react-resizable-panels';
 import CodeEditorWindow from '../components/CodeEditorWindow';
 import ResultEditorWindow from '../components/ResultEditorWindow';
 import { Code } from '@mui/icons-material';
@@ -98,8 +98,8 @@ function Console() {
               <LinearProgress sx={requestCount ? {} : { display: 'none' }} />
             </Box>
             <Box ref={panelsRef}>
-              <PanelGroup
-                direction={isVertical ? 'vertical' : 'horizontal'}
+              <Group
+                orientation={isVertical ? 'vertical' : 'horizontal'}
                 style={isVertical ? { height: panelsHeight } : undefined}
               >
                 <Panel>
@@ -113,7 +113,7 @@ function Console() {
                     />
                   </Box>
                 </Panel>
-                <PanelResizeHandle
+                <Separator
                   style={{
                     ...(isVertical ? { height: '10px' } : { width: '10px' }),
                     background: alpha(theme.palette.primary.main, 0.05),
@@ -130,13 +130,13 @@ function Console() {
                   >
                     {isVertical ? <>&#8943;</> : <>&#8942;</>}
                   </Box>
-                </PanelResizeHandle>
+                </Separator>
                 <Panel>
                   <Box sx={panelContentSx}>
                     <ResultEditorWindow code={result} customHeight={editorHeight} />
                   </Box>
                 </Panel>
-              </PanelGroup>
+              </Group>
             </Box>
           </Grid>
           <Tooltip title="Commands" placement="left" arrow>
