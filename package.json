@@ -1,6 +1,6 @@
 {
   "name": "qdrant-web-ui",
-  "version": "0.2.18",
+  "version": "0.2.21",
   "license": "Apache-2.0",
   "private": true,
   "engines": {
@@ -50,7 +50,7 @@
     "react-archer": "^5.1.0",
     "react-diff-viewer-continued": "^4.4.0",
     "react-dom": "^19.3.0",
-    "react-resizable-panels": "^2.1.9",
+    "react-resizable-panels": "^3.0.6",
     "react-router": "^8.4.0",
     "react-simple-code-editor": "^0.13.1",
     "unist-util-visit": "^5.1.0",
@@ -113,11 +113,11 @@
     "eslint-config-google": "^0.14.0",
     "eslint-config-prettier": "^8.10.2",
     "eslint-plugin-react": "^7.37.5",
-    "jsdom": "^22.1.0",
+    "jsdom": "^26.1.0",
     "msw": "^2.15.0",
     "prettier": "2.8.7",
     "vite-plugin-eslint": "^1.8.1",
-    "vitest": "^4.1.11"
+    "vitest": "^5.0.3"
   },
   "msw": {
     "workerDirectory": [
