@@ -2,7 +2,7 @@
 // collection. Every scenario builds on top of these; variant files in this
 // folder override only the endpoints they care about (see cluster.js).
 // Don't use these mocks for testing! They're a developer workflow aid.
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw/http';
 import { BASE_URL, ok, acknowledged } from '../lib';
 import {
   COLLECTION,

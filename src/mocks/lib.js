@@ -1,6 +1,6 @@
 // Shared building blocks for the MSW mock handlers.
 // See request-handlers.js for how scenarios are assembled.
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw/http';
 
 export const BASE_URL = 'http://localhost:6333';
 

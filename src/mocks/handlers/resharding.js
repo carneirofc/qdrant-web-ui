@@ -5,7 +5,7 @@
 //
 // Layered on top of base.js via the cluster factory; adds the metadata endpoint.
 // Run with `npm run dev:msw -- resharding`.
-import { http } from 'msw';
+import { http } from 'msw/http';
 import { BASE_URL, ok } from '../lib';
 import { makeClusterHandlers } from './cluster-common';
 

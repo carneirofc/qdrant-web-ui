@@ -77,7 +77,7 @@ describe('SearchQualityPannel', () => {
         <SearchQualityPanel collectionName={COLLECTION_NAME} vectors={VECTORS} />
       </MemoryRouter>
     );
-    userEvent.click(screen.getAllByTestId('index-quality-check-button')[0]);
+    await userEvent.click(screen.getAllByTestId('index-quality-check-button')[0]);
     // Both exact and ANN searches return the same points, so recall is 100%.
     expect(await screen.findByText('100.00%')).toBeInTheDocument();
   });
@@ -89,7 +89,7 @@ describe('SearchQualityPannel', () => {
         <SearchQualityPanel collectionName={COLLECTION_NAME} vectors={VECTORS} loggingFoo={loggingFoo} />
       </MemoryRouter>
     );
-    userEvent.click(screen.getAllByTestId('index-quality-check-button')[0]);
+    await userEvent.click(screen.getAllByTestId('index-quality-check-button')[0]);
     await waitFor(() => {
       expect(loggingFoo).toHaveBeenCalledWith('Mean recall@10 for collection: 1 ± 0');
     });

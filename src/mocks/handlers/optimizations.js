@@ -1,6 +1,6 @@
 // Optimizations scenario: a rich GET /collections/{name}/optimizations response
 // Run with `npm run dev:msw -- optimizations`.
-import { http } from 'msw';
+import { http } from 'msw/http';
 import { BASE_URL, ok } from '../lib';
 
 function buildOptimizations() {

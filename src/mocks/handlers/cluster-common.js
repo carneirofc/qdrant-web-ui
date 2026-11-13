@@ -1,7 +1,7 @@
 // Shared helpers for the cluster (distributed) scenarios. Each variant file
 // supplies a topology and turns it into the four cluster-related handler
 // overrides via makeClusterHandlers.
-import { http } from 'msw';
+import { http } from 'msw/http';
 import { BASE_URL, ok } from '../lib';
 import { HYBRID_COLLECTION, makeTelemetry, makeCollectionInfo, makeHybridCollectionInfo } from '../data';
 
