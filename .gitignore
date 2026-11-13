@@ -29,3 +29,6 @@ yarn-error.log*
 # MSW: generated service worker for `npm run dev:msw`.
 # Recreated on `npm install` (msw.workerDirectory) and by the predev:msw script.
 /public/mockServiceWorker.js
+
+# ESLint cache written by vite-plugin-eslint2
+.eslintcache

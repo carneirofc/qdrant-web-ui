@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import reactRefresh from '@vitejs/plugin-react';
 import svgrPlugin from 'vite-plugin-svgr';
-import eslintPlugin from 'vite-plugin-eslint';
+import eslintPlugin from 'vite-plugin-eslint2';
 import {rehypeMetaAsAttributes} from "./src/lib/rehype-meta-as-attributes";
 
 // https://vitejs.dev/config/
@@ -24,12 +24,10 @@ export default defineConfig(async () => {
         },
       }),
       eslintPlugin({
-        include: ['src/**/*.jsx', 'src/**/*.js', 'src/**/*.ts', 'src/**/*.tsx'],
-        exclude: [
-          'node_modules/**',
-          'dist/**, build/**',
-          '**/*.mdx',
-          '**/*.md'],
+        // vite-plugin-eslint linted builds too; keep failing the build on lint errors
+        build: true,
+        include: ['src/**/*.{js,jsx,ts,tsx}'],
+        exclude: ['node_modules/**', 'dist/**', 'build/**', '**/*.mdx', '**/*.md'],
       }),
       mdx.default({
         rehypePlugins: [
