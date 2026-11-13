@@ -7,9 +7,9 @@ export const createChartConfig = (timelineData = [], theme, onSelectRef, range) 
   const timeRange = range
     ? range[1] - range[0]
     : timelineData.length > 0
-    ? Math.max(...timelineData.map((item) => parseTime(item.finished_at))) -
-      Math.min(...timelineData.map((item) => parseTime(item.started_at)))
-    : 0;
+      ? Math.max(...timelineData.map((item) => parseTime(item.finished_at))) -
+        Math.min(...timelineData.map((item) => parseTime(item.started_at)))
+      : 0;
 
   // Calculate minimum bar width: at least 0.1% of the time range, or 10ms, whichever is larger
   // This ensures bars are always visible even when extremely short

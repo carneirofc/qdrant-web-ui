@@ -219,11 +219,11 @@ function Notification({ issue }) {
               borderColor: `${alpha(theme.palette.success.main, 0.5)} !important`,
             }
           : error
-          ? {
-              background: alpha(theme.palette.error.main, 0.12),
-              borderColor: `${alpha(theme.palette.error.main, 0.5)} !important`,
-            }
-          : null
+            ? {
+                background: alpha(theme.palette.error.main, 0.12),
+                borderColor: `${alpha(theme.palette.error.main, 0.5)} !important`,
+              }
+            : null
       }
     >
       {loading ? (

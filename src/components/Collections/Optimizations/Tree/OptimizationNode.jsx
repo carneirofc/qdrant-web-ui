@@ -188,8 +188,8 @@ const OptimizationNode = ({ node, level = 0, totalDuration, maxTime }) => {
                       progressInfo
                         ? `Progress: ${progressInfo}${progressText ? ` | Duration: ${progressText}` : ''}`
                         : progressText
-                        ? `Duration: ${progressText}`
-                        : ''
+                          ? `Duration: ${progressText}`
+                          : ''
                     }
                   >
                     <LinearProgress

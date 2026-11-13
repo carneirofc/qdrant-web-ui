@@ -61,8 +61,8 @@ const ReshardingButtons = ({
     !canReshardDown && shardCount === 1
       ? 'Cannot reshard down: collection already has the minimum of 1 shard'
       : !hasShards
-      ? 'Cannot reshard down: collection has no shards'
-      : tooltipContent || 'Reshard down (remove shard)';
+        ? 'Cannot reshard down: collection has no shards'
+        : tooltipContent || 'Reshard down (remove shard)';
 
   // Show cancel button if resharding is ongoing
   if (hasOngoingResharding) {

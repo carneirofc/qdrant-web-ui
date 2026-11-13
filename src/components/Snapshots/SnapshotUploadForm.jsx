@@ -151,8 +151,8 @@ export const SnapshotUploadForm = ({ onSubmit, onComplete, sx }) => {
       isTooShort
         ? 'Collection name is too short'
         : isTooLong
-        ? 'Collection name is too long'
-        : hasForbiddenSymbolsMessage
+          ? 'Collection name is too long'
+          : hasForbiddenSymbolsMessage
     );
   };
 
