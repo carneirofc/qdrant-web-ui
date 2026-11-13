@@ -6,8 +6,8 @@ import { langConfig, Rules } from './config/Rules';
 import { useTheme } from '@mui/material/styles';
 import { useWindowResize } from '../../hooks/windowHooks';
 import * as monaco from 'monaco-editor';
-import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
-import JsonWorker from 'monaco-editor/esm/vs/language/json/json.worker?worker';
+import EditorWorker from 'monaco-editor/editor/editor.worker?worker';
+import JsonWorker from 'monaco-editor/language/json/json.worker?worker';
 import { loader } from '@monaco-editor/react';
 
 window.MonacoEnvironment = {
