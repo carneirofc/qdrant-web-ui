@@ -9,9 +9,8 @@ import XHR from '@uppy/xhr-upload';
 import { StyledDragDrop } from '../Uploader/StyledDragDrop';
 import { StyledStatusBar } from '../Uploader/StyledStatusBar';
 
-import '@uppy/core/dist/style.min.css';
-import '@uppy/drag-drop/dist/style.min.css';
-import '@uppy/status-bar/dist/style.min.css';
+import '@uppy/core/css/style.min.css';
+import '@uppy/status-bar/css/style.min.css';
 
 const StyledStepIcon = styled(({ className, ...props }) => {
   // Filter out the boolean props that shouldn't reach the DOM
