@@ -38,7 +38,12 @@ const ReshardingButtons = ({
         href="https://qdrant.tech/documentation/cloud/cluster-scaling/#resharding"
         target="_blank"
         rel="noopener noreferrer"
-        sx={{ color: 'inherit', textDecoration: 'underline' }}
+        sx={{
+          color: 'inherit',
+          textDecoration: 'underline',
+          textDecorationThickness: '1px',
+          textUnderlineOffset: '2px',
+        }}
         onClick={(e) => e.stopPropagation()}
       >
         Learn more
@@ -74,6 +79,7 @@ const ReshardingButtons = ({
             aria-label="Cancel resharding"
             sx={{
               minWidth: 'auto',
+              whiteSpace: 'nowrap',
               fontSize: '0.8125rem',
               padding: '0.25rem 0.625rem',
             }}
@@ -99,6 +105,7 @@ const ReshardingButtons = ({
             aria-label="Reshard up"
             sx={{
               minWidth: 'auto',
+              whiteSpace: 'nowrap',
               fontSize: '0.8125rem',
               padding: '0.25rem 0.625rem',
             }}
@@ -118,6 +125,7 @@ const ReshardingButtons = ({
             aria-label="Reshard down"
             sx={{
               minWidth: 'auto',
+              whiteSpace: 'nowrap',
               fontSize: '0.8125rem',
               padding: '0.25rem 0.625rem',
             }}

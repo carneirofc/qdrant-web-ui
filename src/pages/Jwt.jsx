@@ -7,7 +7,7 @@ import * as jose from 'jose';
 import { useSnackbar } from 'notistack';
 import JwtTokenViewer from '../components/JwtSection/JwtTokenViewer';
 import { CenteredFrame } from '../components/Common/CenteredFrame';
-import { PAGE_CONTENT_WIDTH } from '../theme/constants';
+import { PAGE_CONTENT_WIDTH, PAGE_PADDING_X } from '../theme/constants';
 
 async function getJwt(apiKey, token, setJwt) {
   try {
@@ -49,7 +49,8 @@ function Jwt() {
   const [globalAccess, setGlobalAccess] = useState(true);
 
   const [manageAccess, setManageAccess] = useState(false);
-  const [expirationDays, setExpirationDays] = useState(0);
+  // `null` until the user picks an expiration, `0` means the token never expires
+  const [expirationDays, setExpirationDays] = useState(null);
 
   const [collections, setCollections] = useState([]);
   const [configuredCollections, setConfiguredCollections] = useState([]);
@@ -72,10 +73,12 @@ function Jwt() {
   }, []);
 
   useEffect(() => {
-    if (apiKey && token) {
+    if (expirationDays === null) {
+      setJwt('');
+    } else if (apiKey && token) {
       getJwt(apiKey, token, setJwt);
     }
-  }, [token, apiKey]);
+  }, [token, apiKey, expirationDays]);
 
   useEffect(() => {
     qdrantClient.getCollections().then((collections) => {
@@ -90,7 +93,7 @@ function Jwt() {
 
   if (isRestricted) {
     return (
-      <Box sx={{ p: 5, width: '100%' }}>
+      <Box sx={{ p: 5, px: PAGE_PADDING_X, width: '100%' }}>
         <Grid size={12}>
           <Alert severity="warning">
             Access Denied: Because of the serverless mode, jwt tools will not work correctly. Please contact your
@@ -142,6 +145,8 @@ function Jwt() {
             </Link>{' '}
             using your API key and the desired payload.
           </Alert>
+        ) : expirationDays === null ? (
+          <Alert severity="info">Choose an expiration to generate the token.</Alert>
         ) : (
           <JwtTokenViewer jwt={jwt} token={token} />
         )}
