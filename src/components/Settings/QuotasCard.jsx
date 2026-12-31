@@ -162,7 +162,7 @@ function QuotasCard() {
               checked={Boolean(draft?.enabled)}
               onChange={(event) => toggleMaster(event.target.checked)}
               disabled={loading || saving || !draft}
-              inputProps={{ 'aria-label': 'Enable quotas' }}
+              slotProps={{ input: { 'aria-label': 'Enable quotas' } }}
             />
             <Typography
               component="span"

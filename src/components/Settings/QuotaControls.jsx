@@ -62,7 +62,7 @@ export function QuotaRow({ icon, label, description, htmlFor, enabled, onToggle,
           size="small"
           checked={enabled}
           onChange={(event) => onToggle(event.target.checked)}
-          inputProps={{ 'aria-label': `Enable ${label} quota` }}
+          slotProps={{ input: { 'aria-label': `Enable ${label} quota` } }}
           sx={{ flexShrink: 0 }}
         />
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flex: 1, minWidth: 0, ...dimSx(dimmed) }}>
