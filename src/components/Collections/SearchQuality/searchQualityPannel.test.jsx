@@ -101,7 +101,7 @@ describe('SearchQualityPannel', () => {
         <SearchQualityPanel collectionName={COLLECTION_NAME} vectors={VECTORS} />
       </MemoryRouter>
     );
-    const switchButton = screen.getByRole('checkbox');
+    const switchButton = screen.getByRole('switch');
     fireEvent.click(switchButton);
     expect(switchButton).toBeChecked();
     expect(screen.getByText('FilterEditorWindow')).toBeInTheDocument();
